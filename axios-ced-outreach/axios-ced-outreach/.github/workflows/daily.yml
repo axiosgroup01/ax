@@ -1,0 +1,30 @@
+name: Find new CED leads
+on:
+  schedule:
+    - cron: "30 4 * * 1-6"   # 10:00 AM IST, Mon-Sat
+  workflow_dispatch:          # lets you press "Run workflow" manually
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements.txt
+      - name: Clear previous lead list
+        run: rm -f leads_for_claude.md leads_for_claude.csv
+      - name: Find companies, emails and build the list
+        run: python -m src.main run
+        env:
+          GOOGLE_PLACES_API_KEY: ${{ secrets.GOOGLE_PLACES_API_KEY }}
+      - name: Show list on the run page
+        run: |
+          if [ -f leads_for_claude.md ]; then cat leads_for_claude.md >> "$GITHUB_STEP_SUMMARY"; else echo "No new leads with emails this run." >> "$GITHUB_STEP_SUMMARY"; fi
+      - name: Save to repo (repo MUST be private)
+        run: |
+          git config user.name "axios-bot"; git config user.email "bot@users.noreply.github.com"
+          git add -A -f leads.db leads_for_claude.md leads_for_claude.csv 2>/dev/null || git add -f leads.db || true
+          git commit -m "New leads $(date -u +%F)" || echo "no changes"
+          git push
