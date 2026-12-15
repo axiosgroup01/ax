@@ -1,0 +1,49 @@
+company:
+  name: Axios Coating
+  group: Axios Group
+  phone: "+91 8866679797"
+  sender_name: "Axios Coating Team"
+  catalogue_link: ""   # optional: public link (e.g. Google Drive) to your catalogue PDF
+  profile_link: "https://share.google/NWHB26rhQGQlI4LT2"
+
+search:
+  city: Ahmedabad
+  # Companies likely to need CED (e-coat) priming: metal parts, auto/engineering, etc.
+  queries:
+    - "auto parts manufacturer"
+    - "automotive component manufacturer"
+    - "sheet metal fabrication"
+    - "metal pressing and stamping"
+    - "engineering works manufacturer"
+    - "fasteners manufacturer"
+    - "agricultural equipment manufacturer"
+    - "two wheeler parts manufacturer"
+    - "bicycle parts manufacturer"
+    - "electrical enclosure panel manufacturer"
+    - "furniture metal manufacturer"
+    - "pump and valve manufacturer"
+    - "tractor parts manufacturer"
+    - "wire and spring manufacturer"
+  extra_cities: [Sanand, Changodar, Naroda, Vatva, Odhav, Kalol, Bavla]
+  exclude_name_keywords: [school, college, hospital, restaurant, hotel, bank, salon]
+
+email_brief: |
+  Subject: CED (E-coat) coating service for <Company Name> - Axios Coating, Ahmedabad
+
+  Dear <Company Name> Team,
+
+  I am writing from {our_company} ({group}), a Cathodic Electrodeposition (CED / e-coat) coating facility in the Ahmedabad region.
+
+  CED gives uniform, high-corrosion-resistance primer coverage on complex metal parts, including recesses and welded joints, with consistent quality and low wastage. We can support auto components, fabricated assemblies, fasteners and similar metal parts, for trial lots or regular volumes.
+
+  Our catalogue: {catalogue_link}
+  Our profile: {profile_link}
+
+  If you outsource or plan to outsource any coating work, I would be glad to arrange a call, a facility visit, or a trial batch.
+
+  Regards,
+  {sender_name}
+  {our_company}
+  Phone: {phone}
+
+  If this is not relevant to you, reply "unsubscribe" and we will not contact you again.
